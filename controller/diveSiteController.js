@@ -1,4 +1,5 @@
 import prisma from "../libs/prismaClient.js";
+import {sendErrors} from "../libs/utilities.js"
 
 
 export async function index(req,res){
@@ -17,9 +18,28 @@ export async function index(req,res){
     res.json(diveSites);
 }
 
-export function show(req,res){
+export async function show(req,res){
     const id = Number(req.params.id);
-    res.send('Dettagli del diveSite con id ' + id +'.');
+    if (!Number.isInteger(id)){
+        return sendErrors(res, 400, "Id not valid")
+    }
+    const diveSite = await prisma.diveSite.findUnique({
+        where: {
+            id
+        },
+        include: {
+            category: true,
+            certificationLevel:true
+        },
+        omit : {
+            categoryId: true,
+            certificationLevelId:true,
+        }
+    })
+    if (!diveSite){
+        return sendErrors(res, 404, "DiveSite not found")
+    }
+    res.status(201).json(diveSite);
 }
 
 export function store(req,res){
