@@ -1,5 +1,20 @@
-export function index(req,res){
-    res.send('Lista dei diveSites.')
+import prisma from "../libs/prismaClient.js";
+
+
+export async function index(req,res){
+    const limit = req.query.limit;
+    const diveSites = await prisma.diveSite.findMany({
+        select : {
+            id: true,
+            name: true,
+            location:true,
+            mapUrl : true
+        },
+        take :
+            limit ? Number(limit) : undefined,
+    });
+    // console.log(diveSites)
+    res.json(diveSites);
 }
 
 export function show(req,res){
