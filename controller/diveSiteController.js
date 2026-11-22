@@ -14,14 +14,13 @@ export async function index(req,res){
         take :
             limit ? Number(limit) : undefined,
     });
-    // console.log(diveSites)
     res.json(diveSites);
 }
 
 export async function show(req,res){
     const id = Number(req.params.id);
     if (!Number.isInteger(id)){
-        return sendErrors(res, 400, "Id not valid")
+        return sendErrors(res, 400, "Dive Site Id not valid")
     }
     const diveSite = await prisma.diveSite.findUnique({
         where: {
@@ -55,7 +54,23 @@ export function update(req,res){
     res.send('DiveSite con id ' + id + ' modificato.')
 }
 
-export function destroy(req,res){
+export async function destroy(req,res){
     const id = Number(req.params.id);
-    res.send('DiveSite con id ' + id + ' eliminato.')
+    if (!Number.isInteger(id)){
+        return sendErrors(res, 400, "Dive Site Id not valid")
+    }
+    const validId = await prisma.diveSite.findUnique({
+        where:{
+            id
+        }
+    })
+    if(!validId){
+        return sendErrors(res, 404, "Dive Site Id not found")
+    }
+    await prisma.diveSite.delete({
+        where: {
+            id
+        }
+    })
+    res.sendStatus(204);
 }
