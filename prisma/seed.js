@@ -1,6 +1,6 @@
 import prisma from '../libs/prismaClient.js';
 import { faker } from '@faker-js/faker';
-import { padiCertifications, diveCategories } from './data/variables.js';
+import { padiCertifications, diveCategories } from '../libs/data/variables.js';
 
 async function main() {
   console.log('Seeding started');
