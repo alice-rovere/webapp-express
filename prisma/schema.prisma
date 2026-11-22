@@ -19,11 +19,11 @@ model DiveSite {
 
   //relazione con categoria
   categoryId Int
-  category   Category? @relation(fields: [categoryId], references: [id]) // per ora opzionale 
+  category   Category @relation(fields: [categoryId], references: [id])
 
   //relazione con certificazione
   certificationLevelId Int
-  certificationLevel   CertificationLevel? @relation(fields: [certificationLevelId], references: [id]) // per ora opzionale 
+  certificationLevel   CertificationLevel @relation(fields: [certificationLevelId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
