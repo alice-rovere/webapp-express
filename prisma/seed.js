@@ -1,9 +1,9 @@
-import prisma from '../libs/prismaClient.js';
-import { faker } from '@faker-js/faker';
-import { padiCertifications, diveCategories } from '../libs/data/variables.js';
+import prisma from "../libs/prismaClient.js";
+import { faker } from "@faker-js/faker";
+import { padiCertifications, diveCategories } from "../libs/data/variables.js";
 
 async function main() {
-  console.log('Seeding started');
+  console.log("Seeding started");
 
   // 1. Pulizia database (prima la tabella figlia, poi le padri)
   await prisma.diveSite.deleteMany();
@@ -12,7 +12,9 @@ async function main() {
 
   await prisma.$executeRawUnsafe("ALTER TABLE `DiveSite` AUTO_INCREMENT = 1");
   await prisma.$executeRawUnsafe("ALTER TABLE `Category` AUTO_INCREMENT = 1");
-  await prisma.$executeRawUnsafe("ALTER TABLE `CertificationLevel` AUTO_INCREMENT = 1");
+  await prisma.$executeRawUnsafe(
+    "ALTER TABLE `CertificationLevel` AUTO_INCREMENT = 1",
+  );
 
   // 2. Inserimento dati statici
   await prisma.category.createMany({ data: diveCategories });
@@ -24,8 +26,9 @@ async function main() {
   // 3. Generazione nomi unici con Faker
   const categoryNames = diveCategories.map((cat) => cat.name);
   const uniqueNames = faker.helpers.uniqueArray(
-    () => `${faker.word.adjective()} ${faker.helpers.arrayElement(categoryNames)}`,
-    20
+    () =>
+      `${faker.word.adjective()} ${faker.helpers.arrayElement(categoryNames)}`,
+    20,
   );
 
   // 4. Creazione dei 20 DiveSite già completi di relazioni
@@ -47,7 +50,7 @@ async function main() {
       mapUrl: faker.image.urlPicsumPhotos({ width: 800, height: 600 }),
       marineLife: faker.helpers
         .multiple(() => faker.animal.fish(), { count: { min: 3, max: 6 } })
-        .join(', '),
+        .join(", "),
       categoryId: randomCategory.id,
       certificationLevelId: minRequiredCert.id,
     };
