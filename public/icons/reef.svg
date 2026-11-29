@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="20.57023"
+   height="21.183752"
+   viewBox="0 0 20.57023 21.183752"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     style="display:inline"
+     transform="translate(-1.9297554,-1.8622835)">
+    <path
+       style="fill:none;stroke:#1f2927;stroke-width:0.907929;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:3.6;stroke-dasharray:none;stroke-opacity:1"
+       id="path1"
+       d="M 3.9082146,22.592072 A 8.0917854,4.5920711 0 0 1 12,18 8.0917854,4.5920711 0 0 1 20.091785,22.592072 H 12 Z" />
+    <path
+       style="fill:none;stroke:#1f2927;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:3.6;stroke-dasharray:none;stroke-opacity:1"
+       d="M 9.5382899,18 9.5070109,17.331915 8,15.752567 6,16.331915 4.5648954,15.752567 2.5924355,15 2.4297494,13 4,13.531742 6.4103707,14.331915 6,13 v 0 L 4,11 3,8.5270685 C 2.9999295,8.108514 4.5452624,6.5462177 5,7.4238831 L 6,9.5186555 6.3790895,10.456097 7,12 v 0 0 0 l 0.9999998,1.331915 0.5373553,1 1.4626447,1 -0.4617099,-1.581218 -0.093838,-1.418782 0.2189544,-1 L 9.9999998,9.6531202 11,8.331915 12,6.8067119 10.633062,6.331915 8.993708,4.7735631 l 1,-0.8288991 v 0 L 11,4.331915 l 1,1 1,0.4113037 L 13.479471,4.331915 14.542964,2.3622594 16,3.4248179 15,5.331915 l -1,2 -1,1.3202704 -0.67786,1.6797296 -0.656864,2 0.334724,1 1,2 1,-2 h 1.356224 l 1.282447,-1 L 17,10.873009 16,9.9971915 14.668081,8.331915 16.40476,6.7128742 l 0.588948,1.6190408 1,1 h 0.412922 l 0.59337,-1 1.423456,-2 1.032214,1 0.54433,1 -1.32631,1 -1.094773,1 -0.578917,1 0.993708,0.323075 1,0.27123 v 0 L 22,13.331915 l -0.638168,0.637736 -1.368124,-0.637736 -1,-0.405695 L 18,13 l -1,1.331919 -1,1 -1,0.608327 v 1.391669 0.359963 0.187675"
+       id="path2" />
+    <rect
+       style="display:none;fill:none;stroke:#000000;stroke-width:0.585366;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:3.6;stroke-dasharray:none;stroke-opacity:0.10515"
+       id="rect1-8"
+       width="23.414633"
+       height="23.414633"
+       x="0.29268312"
+       y="0.29268417"
+       ry="0.51787883" />
+  </g>
+</svg>

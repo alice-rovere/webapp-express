@@ -10,20 +10,20 @@ const padiCertifications = [
   { name: "Cavern Diver (Specialty)", maxDepth: 40 },
   { name: "Night Diver (Specialty)", maxDepth: 30 },
   { name: "Master Scuba Diver", maxDepth: 40 },
-  { name: "Divemaster", maxDepth: 40 }
+  { name: "Divemaster", maxDepth: 40 },
 ];
 
 const diveCategories = [
-  { name: "Reef" },        // Barriera corallina / Scogliera
-  { name: "Wreck" },       // Relitto
-  { name: "Cavern / Cave" }, // Grotta / Caverna
-  { name: "Wall" },        // Parete verticale
-  { name: "Sandy Bottom" }, // Fondale sabbioso
-  { name: "Pinnacle" },    // Secca / Pinnacolo
-  { name: "Drift" },       // Immersione in corrente
-  { name: "Muck" },        // Fondale fangoso/detritico (macro-fotografia)
-  { name: "Blue Hole" },   // Dolina marina / Voragine
-  { name: "Lagoon" }       // Laguna / Acque basse
+  { name: "Reef", iconUrl: "/icons/reef.svg " }, // Barriera corallina / Scogliera
+  { name: "Wreck", iconUrl: "/icons/wreck.svg" }, // Relitto
+  { name: "Cavern / Cave", iconUrl: "/icons/cave.svg" }, // Grotta / Caverna
+  { name: "Wall", iconUrl: "/icons/wall.svg" }, // Parete verticale
+  { name: "Sandy Bottom", iconUrl: "/icons/sand.svg" }, // Fondale sabbioso
+  { name: "Pinnacle", iconUrl: "/icons/pinnacle.svg" }, // Secca / Pinnacolo
+  { name: "Drift", iconUrl: "/icons/drift.svg" }, // Immersione in corrente
+  { name: "Muck", iconUrl: "/icons/muck.svg" }, // Fondale fangoso/detritico (macro-fotografia)
+  { name: "Blue Hole", iconUrl: "/icons/blue hole.svg" }, // Dolina marina / Voragine
+  { name: "Lagoon", iconUrl: "/icons/lagoon.svg" }, // Laguna / Acque basse
 ];
 
-export {diveCategories, padiCertifications};
+export { diveCategories, padiCertifications };

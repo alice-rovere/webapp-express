@@ -23,6 +23,7 @@ export async function index(req, res) {
         select: {
           id: true,
           name: true,
+          iconUrl: true,
         },
       },
       certificationLevel: {

@@ -31,9 +31,11 @@ model DiveSite {
 
 // un diveSite può avere una sola categoria, una categoria può avere più diveSite
 model Category {
-  id        Int        @id @default(autoincrement())
-  name      String     @unique // es. "Relitto", "Grotta", "Scogliera", "Fondale sabbioso"
-  diveSites DiveSite[]
+  id          Int        @id @default(autoincrement())
+  name        String     @unique // es. "Relitto", "Grotta", "Scogliera", "Fondale sabbioso"
+  diveSites   DiveSite[]
+  description String?
+  iconUrl     String?
 }
 
 model CertificationLevel {
