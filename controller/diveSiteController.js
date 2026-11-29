@@ -19,7 +19,18 @@ export async function index(req, res) {
       id: true,
       name: true,
       location: true,
-      mapUrl: true,
+      category: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+      certificationLevel: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
     },
     take: limit ? limit : undefined, //avendo validato prima, non serve più il controllo ---> limit ? Number(limit) : undefined
   });
