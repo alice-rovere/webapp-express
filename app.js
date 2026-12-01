@@ -1,6 +1,7 @@
 import express from "express";
 import diveSitesRouter from "./routers/diveSitesRouter.js";
 import categoriesRouter from "./routers/categoriesRouter.js";
+import certLevelRouter from "./routers/certLevelRouter.js";
 import notFound from "./middlewares/notFound.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 import cors from "cors";
@@ -22,6 +23,7 @@ app.get("/", (req, res) => {
 });
 app.use("/diveSites", diveSitesRouter);
 app.use("/categories", categoriesRouter);
+app.use("/certificationLevels", certLevelRouter);
 
 //middlewares gestione errori
 app.use(notFound);
