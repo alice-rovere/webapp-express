@@ -13,6 +13,11 @@ export async function index(req, res) {
   if (limit !== undefined && !isValidNumber(limit)) {
     return sendErrors(res, 400, "Limit not valid");
   }
+  const offset =
+    req.query.offset !== undefined ? Number(req.query.offset) : undefined;
+  if (offset !== undefined && !isValidNumber(offset)) {
+    return sendErrors(res, 400, "Offset not valid");
+  }
 
   const diveSites = await prisma.diveSite.findMany({
     select: {
@@ -34,6 +39,7 @@ export async function index(req, res) {
       },
     },
     take: limit ? limit : undefined, //avendo validato prima, non serve più il controllo ---> limit ? Number(limit) : undefined
+    skip: offset ? offset : undefined, //avendo validato prima, non serve più il controllo ---> offset ? Number(offset) : undefined
   });
   res.json(diveSites);
 }

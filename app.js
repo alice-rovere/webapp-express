@@ -1,5 +1,6 @@
 import express from "express";
 import diveSitesRouter from "./routers/diveSitesRouter.js";
+import categoriesRouter from "./routers/categoriesRouter.js";
 import notFound from "./middlewares/notFound.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 import cors from "cors";
@@ -20,6 +21,7 @@ app.get("/", (req, res) => {
   res.send("Homepage");
 });
 app.use("/diveSites", diveSitesRouter);
+app.use("/categories", categoriesRouter);
 
 //middlewares gestione errori
 app.use(notFound);
