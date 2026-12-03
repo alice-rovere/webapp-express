@@ -26,8 +26,13 @@ async function main() {
   // 3. Generazione nomi unici con Faker
   const categoryNames = diveCategories.map((cat) => cat.name);
   const uniqueNames = faker.helpers.uniqueArray(
-    () =>
-      `${faker.word.adjective()} ${faker.helpers.arrayElement(categoryNames)}`,
+    () => {
+      const adjective = faker.word.adjective();
+      const capitalizedAdjective =
+        adjective.charAt(0).toUpperCase() + adjective.slice(1);
+
+      return `${capitalizedAdjective} ${faker.helpers.arrayElement(categoryNames)}`;
+    },
     20,
   );
 

@@ -20,10 +20,10 @@ L'idea è permettere di esplorare e gestire diversi punti d'immersione classific
 - Package Manager: `pnpm`
 - Postman (per testare gli endpoint)
 
-**Frontend** _(in arrivo nei prossimi step)_
+**Frontend**
 
 - React.js
-- CSS Framework: Tailwind CSS o Bulma (approccio mobile-first)
+- CSS Framework: Tailwind CSS (approccio mobile-first)
 
 ## Stato del progetto e Roadmap
 
@@ -32,9 +32,9 @@ L'idea è permettere di esplorare e gestire diversi punti d'immersione classific
   - Struttura base del Router con rotte CRUD (attualmente con risposte testuali di test)
   - Configurazione di Prisma ORM con MySQL
   - Definizione dello schema Prisma con 3 modelli in relazione (`DiveSite`, `Category` e `CertificationLevel`)
-- [ ] **Step 2: Logica dei Controller e Query Prisma**
+- [ ✓] **Step 2: Logica dei Controller e Query Prisma**
   - Collegamento delle rotte CRUD al database reale
   - Gestione errori e validazioni base
-- [ ] **Step 3: Setup Frontend React**
+- [✓ ] **Step 3: Setup Frontend React**
   - Creazione dell'interfaccia utente mobile-first
   - Chiamate API al backend e visualizzazione dei dati
