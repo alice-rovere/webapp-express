@@ -13,6 +13,15 @@ export function isValidOptionalString(value) {
   }
   return typeof value === "string" && value.trim() !== "";
 }
-export function isValidNumber(number) {
-  return Number.isInteger(number) && number >= 0;
+
+// due validazioni per interi: non negativi(accettano 0) e positivi
+export function isValidNonNegativeInteger(value) {
+  return Number.isInteger(value) && value >= 0;
+}
+
+export function isValidPositiveInteger(value) {
+  return Number.isInteger(value) && value > 0;
+}
+export function isValidBoolean(value) {
+  return typeof value === "boolean" || value === "true" || value === "false";
 }

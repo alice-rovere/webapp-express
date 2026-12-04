@@ -3,19 +3,21 @@ import {
   sendErrors,
   isValidString,
   isValidOptionalString,
-  isValidNumber,
+  isValidNonNegativeInteger,
+  isValidPositiveInteger,
+  isValidBoolean,
 } from "../libs/utilities.js";
 
 export async function index(req, res) {
   //conversione di limit in Number solo se diverso da undefined, altrimenti blocca il codice!
   const limit =
     req.query.limit !== undefined ? Number(req.query.limit) : undefined;
-  if (limit !== undefined && !isValidNumber(limit)) {
+  if (limit !== undefined && !isValidNonNegativeInteger(limit)) {
     return sendErrors(res, 400, "Limit not valid");
   }
   const offset =
     req.query.offset !== undefined ? Number(req.query.offset) : undefined;
-  if (offset !== undefined && !isValidNumber(offset)) {
+  if (offset !== undefined && !isValidNonNegativeInteger(offset)) {
     return sendErrors(res, 400, "Offset not valid");
   }
 
@@ -38,15 +40,15 @@ export async function index(req, res) {
         },
       },
     },
-    take: limit ? limit : undefined, //avendo validato prima, non serve più il controllo ---> limit ? Number(limit) : undefined
-    skip: offset ? offset : undefined, //avendo validato prima, non serve più il controllo ---> offset ? Number(offset) : undefined
+    take: limit, //avendo validato prima, non serve più il controllo ---> limit ? Number(limit) : undefined
+    skip: offset, //avendo validato prima, non serve più il controllo ---> offset ? Number(offset) : undefined
   });
   res.json(diveSites);
 }
 
 export async function show(req, res) {
   const id = Number(req.params.id);
-  if (!isValidNumber(id)) {
+  if (!isValidPositiveInteger(id)) {
     return sendErrors(res, 400, "Dive Site Id not valid");
   }
   const diveSite = await prisma.diveSite.findUnique({
@@ -79,11 +81,12 @@ export async function store(req, res) {
     maxDepth,
     description,
     isNightDive,
-    mapUrl,
     marineLife,
     categoryId,
     certificationLevelId,
   } = req.body;
+
+  const mapUrl = req.file ? `uploads/${req.file.filename}` : null;
 
   //vaidazione tipi e vincoli dati in ingresso
   if (!isValidString(name) || !isValidString(location)) {
@@ -95,20 +98,32 @@ export async function store(req, res) {
   }
   if (
     !isValidOptionalString(description) ||
-    !isValidOptionalString(mapUrl) ||
     !isValidOptionalString(marineLife)
   ) {
     return sendErrors(
       res,
       400,
-      "Description, mapUrl and marineLife must be valid strings if provided",
+      "Description and marineLife must be valid strings if provided",
     );
   }
+  // controllo se i campi obbligatori sono presenti
+  if (!categoryId || !certificationLevelId || !maxDepth) {
+    return sendErrors(
+      res,
+      400,
+      "Category, certificationLevel and maxDepth are required",
+    );
+  }
+  //conversione da text a number prima della validazione
+  const categoryIdNum = Number(categoryId);
+  const certificationLevelIdNum = Number(certificationLevelId);
+  const maxDepthNum = Number(maxDepth);
+  //validazione numerica dei campi obbligatori
   if (
-    !isValidNumber(categoryId) ||
-    !isValidNumber(certificationLevelId) ||
-    !isValidNumber(maxDepth) ||
-    maxDepth > 127
+    !isValidPositiveInteger(categoryIdNum) ||
+    !isValidPositiveInteger(certificationLevelIdNum) ||
+    !isValidPositiveInteger(maxDepthNum) ||
+    maxDepthNum > 127
   ) {
     return sendErrors(
       res,
@@ -116,23 +131,25 @@ export async function store(req, res) {
       "Category, certificationLevel and maxDepth must be positive integers, and maxDepth must be up to 127 mt",
     );
   }
-  if (isNightDive !== undefined && typeof isNightDive !== "boolean") {
-    return sendErrors(
-      res,
-      400,
-      "IsNightDive must be defined with boolean type",
-    );
+
+  if (isNightDive !== undefined && !isValidBoolean(isNightDive)) {
+    return sendErrors(res, 400, "IsNightDive must be true or false");
   }
+
+  const isNightDiveValue =
+    isNightDive === undefined
+      ? undefined
+      : isNightDive === true || isNightDive === "true";
 
   // controllo nel db FK e unique
   const validCategId = await prisma.category.findUnique({
     where: {
-      id: categoryId,
+      id: categoryIdNum,
     },
   });
   const validCertLevelId = await prisma.certificationLevel.findUnique({
     where: {
-      id: certificationLevelId,
+      id: certificationLevelIdNum,
     },
   });
   const existingDiveSite = await prisma.diveSite.findUnique({
@@ -151,13 +168,13 @@ export async function store(req, res) {
     data: {
       name,
       location,
-      maxDepth,
+      maxDepth: maxDepthNum,
       description,
-      isNightDive,
+      isNightDive: isNightDiveValue,
       mapUrl,
       marineLife,
-      categoryId,
-      certificationLevelId,
+      categoryId: categoryIdNum,
+      certificationLevelId: certificationLevelIdNum,
     },
   });
 
@@ -166,7 +183,7 @@ export async function store(req, res) {
 
 export async function update(req, res) {
   const id = Number(req.params.id);
-  if (!isValidNumber(id)) {
+  if (!isValidPositiveInteger(id)) {
     return sendErrors(res, 400, "Dive Site Id not valid");
   }
   if (!req.body) {
@@ -233,7 +250,10 @@ export async function update(req, res) {
       "Description, mapUrl and marineLife must be valid strings if provided",
     );
   }
-  if (maxDepth !== undefined && (!isValidNumber(maxDepth) || maxDepth > 127)) {
+  if (
+    maxDepth !== undefined &&
+    (!isValidNonNegativeInteger(maxDepth) || maxDepth > 127)
+  ) {
     return sendErrors(
       res,
       400,
@@ -241,8 +261,9 @@ export async function update(req, res) {
     );
   }
   if (
-    (categoryId !== undefined && !isValidNumber(categoryId)) ||
-    (certificationLevelId !== undefined && !isValidNumber(certificationLevelId))
+    (categoryId !== undefined && !isValidPositiveInteger(categoryId)) ||
+    (certificationLevelId !== undefined &&
+      !isValidPositiveInteger(certificationLevelId))
   ) {
     return sendErrors(
       res,
@@ -298,7 +319,7 @@ export async function update(req, res) {
 
 export async function destroy(req, res) {
   const id = Number(req.params.id);
-  if (!isValidNumber(id)) {
+  if (!isValidPositiveInteger(id)) {
     return sendErrors(res, 400, "Dive Site Id not valid");
   }
   const validId = await prisma.diveSite.findUnique({
