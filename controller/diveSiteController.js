@@ -29,7 +29,6 @@ export async function index(req, res) {
   if (offset !== undefined && !isValidNonNegativeInteger(offset)) {
     return sendErrors(res, 400, "Offset not valid");
   }
-
   const diveSites = await prisma.diveSite.findMany({
     select: {
       id: true,
@@ -52,7 +51,10 @@ export async function index(req, res) {
     take: limit, //avendo validato prima, non serve più il controllo ---> limit ? Number(limit) : undefined
     skip: offset, //avendo validato prima, non serve più il controllo ---> offset ? Number(offset) : undefined
   });
-  res.json(diveSites);
+  // chiamata per ottenere il numero totale di dive site presenti nel database
+  const total = await prisma.diveSite.count();
+
+  res.json({ diveSites, total });
 }
 
 export async function show(req, res) {
