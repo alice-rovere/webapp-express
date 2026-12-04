@@ -10,10 +10,19 @@ import {
 
 export async function index(req, res) {
   //conversione di limit in Number solo se diverso da undefined, altrimenti blocca il codice!
+  if (req.query.limit !== undefined && !isValidString(req.query.limit)) {
+    return sendErrors(res, 400, "Limit not valid");
+  }
+
   const limit =
     req.query.limit !== undefined ? Number(req.query.limit) : undefined;
+
   if (limit !== undefined && !isValidNonNegativeInteger(limit)) {
     return sendErrors(res, 400, "Limit not valid");
+  }
+
+  if (req.query.offset !== undefined && !isValidString(req.query.offset)) {
+    return sendErrors(res, 400, "Offset not valid");
   }
   const offset =
     req.query.offset !== undefined ? Number(req.query.offset) : undefined;
@@ -204,11 +213,20 @@ export async function update(req, res) {
     maxDepth,
     description,
     isNightDive,
-    mapUrl,
     marineLife,
     categoryId,
     certificationLevelId,
   } = req.body;
+
+  const categoryIdNum =
+    categoryId === undefined ? undefined : Number(categoryId);
+  const certificationLevelIdNum =
+    certificationLevelId === undefined
+      ? undefined
+      : Number(certificationLevelId);
+  const maxDepthNum = maxDepth === undefined ? undefined : Number(maxDepth);
+
+  const mapUrl = req.file ? `uploads/${req.file.filename}` : undefined;
 
   if (
     name === undefined &&
@@ -216,10 +234,10 @@ export async function update(req, res) {
     maxDepth === undefined &&
     description === undefined &&
     isNightDive === undefined &&
-    mapUrl === undefined &&
     marineLife === undefined &&
     categoryId === undefined &&
-    certificationLevelId === undefined
+    certificationLevelId === undefined &&
+    mapUrl === undefined
   ) {
     return sendErrors(res, 400, "Provide at least one field to update");
   }
@@ -250,52 +268,55 @@ export async function update(req, res) {
       "Description, mapUrl and marineLife must be valid strings if provided",
     );
   }
-  if (
-    maxDepth !== undefined &&
-    (!isValidNonNegativeInteger(maxDepth) || maxDepth > 127)
-  ) {
-    return sendErrors(
-      res,
-      400,
-      "maxDepth must be a positive integer up to 127",
-    );
+  if (categoryIdNum !== undefined) {
+    if (!isValidPositiveInteger(categoryIdNum)) {
+      return sendErrors(res, 400, "Category Id must be a positive integer");
+    }
   }
-  if (
-    (categoryId !== undefined && !isValidPositiveInteger(categoryId)) ||
-    (certificationLevelId !== undefined &&
-      !isValidPositiveInteger(certificationLevelId))
-  ) {
-    return sendErrors(
-      res,
-      400,
-      "Category and certificationLevel must be positive integers",
-    );
+  if (certificationLevelIdNum !== undefined) {
+    if (!isValidPositiveInteger(certificationLevelIdNum)) {
+      return sendErrors(
+        res,
+        400,
+        "Certification Level Id must be a positive integer",
+      );
+    }
   }
-  if (categoryId !== undefined) {
+  if (maxDepthNum !== undefined) {
+    if (!isValidPositiveInteger(maxDepthNum) || maxDepthNum > 127) {
+      return sendErrors(
+        res,
+        400,
+        "maxDepth must be a positive integer up to 127",
+      );
+    }
+  }
+  if (categoryIdNum !== undefined) {
     const validCategId = await prisma.category.findUnique({
-      where: { id: categoryId },
+      where: { id: categoryIdNum },
     });
     if (!validCategId) {
       return sendErrors(res, 404, "Category not found");
     }
   }
 
-  if (certificationLevelId !== undefined) {
+  if (certificationLevelIdNum !== undefined) {
     const validCertLevelId = await prisma.certificationLevel.findUnique({
-      where: { id: certificationLevelId },
+      where: { id: certificationLevelIdNum },
     });
     if (!validCertLevelId) {
       return sendErrors(res, 404, "Certification Level not found");
     }
   }
 
-  if (isNightDive !== undefined && typeof isNightDive !== "boolean") {
-    return sendErrors(
-      res,
-      400,
-      "IsNightDive must be defined with boolean type",
-    );
+  if (isNightDive !== undefined && !isValidBoolean(isNightDive)) {
+    return sendErrors(res, 400, "IsNightDive must be true or false");
   }
+
+  const isNightDiveValue =
+    isNightDive === undefined
+      ? undefined
+      : isNightDive === true || isNightDive === "true";
 
   const updatedDiveSite = await prisma.diveSite.update({
     where: {
@@ -304,13 +325,13 @@ export async function update(req, res) {
     data: {
       name,
       location,
-      maxDepth,
+      maxDepth: maxDepthNum,
       description,
-      isNightDive,
+      isNightDive: isNightDiveValue,
       mapUrl,
       marineLife,
-      categoryId,
-      certificationLevelId,
+      categoryId: categoryIdNum,
+      certificationLevelId: certificationLevelIdNum,
     },
   });
 
