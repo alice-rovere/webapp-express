@@ -7,6 +7,8 @@ import {
   isValidPositiveInteger,
   isValidBoolean,
 } from "../libs/utilities.js";
+import fs from "fs/promises";
+import path from "path";
 
 export async function index(req, res) {
   //conversione di limit in Number solo se diverso da undefined, altrimenti blocca il codice!
@@ -369,5 +371,9 @@ export async function destroy(req, res) {
       id,
     },
   });
+  //se url dell'immagine esiste, eliminarla dal filesystem
+  if (validId.mapUrl) {
+    await fs.unlink(path.join(process.cwd(), "public", validId.mapUrl));
+  }
   res.sendStatus(204);
 }
