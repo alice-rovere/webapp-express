@@ -350,6 +350,14 @@ export async function update(req, res) {
     },
   });
 
+  if (
+    mapUrl &&
+    validId.mapUrl?.startsWith("uploads/") &&
+    mapUrl !== validId.mapUrl
+  ) {
+    await fs.unlink(path.join(process.cwd(), "public", validId.mapUrl));
+  }
+
   res.status(200).json(updatedDiveSite);
 }
 
@@ -372,7 +380,7 @@ export async function destroy(req, res) {
     },
   });
   //se url dell'immagine esiste, eliminarla dal filesystem
-  if (validId.mapUrl) {
+  if (validId.mapUrl?.startsWith("uploads/")) {
     await fs.unlink(path.join(process.cwd(), "public", validId.mapUrl));
   }
   res.sendStatus(204);
