@@ -1,0 +1,10 @@
+import { auth, claimEquals } from "express-oauth2-jwt-bearer";
+
+// middleware for authentication
+export const checkJwt = auth({
+  issuerBaseURL: process.env.AUTH_DOMAIN,
+  audience: process.env.AUTH_AUDIENCE,
+});
+
+// middleware for authorization
+export const isOwner = claimEquals("sub", process.env.OWNER_ID);
